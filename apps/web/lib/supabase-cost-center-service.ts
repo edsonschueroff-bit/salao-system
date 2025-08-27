@@ -98,7 +98,7 @@ export class SupabaseCostCenterService {
                            (payables?.reduce((sum, p) => sum + (p.amount || 0), 0) || 0)
 
       // Separar custos fixos e variáveis
-      const fixedCosts = this.calculateFixedCosts(cashFlowExpenses, payables)
+      const fixedCosts = this.calculateFixedCosts(cashFlowExpenses || [], payables || [])
       const variableCosts = totalExpenses - fixedCosts
 
       // Buscar dados de profissionais
@@ -171,8 +171,8 @@ export class SupabaseCostCenterService {
 
         // Calcular receita
         const totalRevenue = appointments?.reduce((sum, app) => {
-          if (app.payment && app.payment.status === 'paid') {
-            return sum + (app.payment.amount || 0)
+          if (app.payment && (app.payment as any).status === 'paid') {
+            return sum + ((app.payment as any).amount || 0)
           }
           return sum
         }, 0) || 0
@@ -241,8 +241,8 @@ export class SupabaseCostCenterService {
 
         // Calcular receita
         const totalRevenue = appointments?.reduce((sum, app) => {
-          if (app.payment && app.payment.status === 'paid') {
-            return sum + (app.payment.amount || 0)
+          if (app.payment && (app.payment as any).status === 'paid') {
+            return sum + ((app.payment as any).amount || 0)
           }
           return sum
         }, 0) || 0
@@ -558,6 +558,7 @@ export class SupabaseCostCenterService {
     }
   }
 }
+
 
 
 

@@ -151,7 +151,7 @@ export class SupabaseReportsService {
       const reports: Record<string, FinancialReport> = {}
       
       data?.forEach(payment => {
-        const date = payment.appointment?.date
+        const date = (payment as any).appointment?.date
         if (!date) return
         
         if (!reports[date]) {
@@ -206,7 +206,7 @@ export class SupabaseReportsService {
         if (!reports[professionalId]) {
           reports[professionalId] = {
             professionalId,
-            professionalName: appointment.professional?.name || 'Desconhecido',
+            professionalName: (appointment.professional as any)?.name || 'Desconhecido',
             totalAppointments: 0,
             completedAppointments: 0,
             totalRevenue: 0,
@@ -251,7 +251,7 @@ export class SupabaseReportsService {
         if (!reports[clientId]) {
           reports[clientId] = {
             clientId,
-            clientName: appointment.client?.name || 'Desconhecido',
+            clientName: (appointment.client as any)?.name || 'Desconhecido',
             totalAppointments: 0,
             totalSpent: 0,
             lastVisit: '',

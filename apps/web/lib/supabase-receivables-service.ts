@@ -57,7 +57,7 @@ export class SupabaseReceivablesService {
         attachment_url,
         created_at,
         updated_at,
-        client:users!receivables_new_client_id_fkey(name, email, phone)
+        client:users_new(name, email, phone)
       `)
       .order('due_date', { ascending: true })
 
@@ -81,7 +81,7 @@ export class SupabaseReceivablesService {
       attachmentUrl: receivable.attachment_url,
       createdAt: receivable.created_at,
       updatedAt: receivable.updated_at,
-      client: receivable.client
+      client: receivable.client?.[0] || { name: '', email: '', phone: '' }
     }))
   }
 
@@ -130,7 +130,7 @@ export class SupabaseReceivablesService {
       attachmentUrl: data.attachment_url,
       createdAt: data.created_at,
       updatedAt: data.updated_at,
-      client: data.client
+      client: data.client?.[0] || { name: '', email: '', phone: '' }
     }
   }
 
@@ -189,7 +189,7 @@ export class SupabaseReceivablesService {
       attachmentUrl: data.attachment_url,
       createdAt: data.created_at,
       updatedAt: data.updated_at,
-      client: data.client
+      client: data.client?.[0] || { name: '', email: '', phone: '' }
     }
   }
 
@@ -250,7 +250,7 @@ export class SupabaseReceivablesService {
       attachmentUrl: data.attachment_url,
       createdAt: data.created_at,
       updatedAt: data.updated_at,
-      client: data.client
+      client: data.client?.[0] || { name: '', email: '', phone: '' }
     }
   }
 
@@ -310,7 +310,7 @@ export class SupabaseReceivablesService {
       attachmentUrl: receivable.attachment_url,
       createdAt: receivable.created_at,
       updatedAt: receivable.updated_at,
-      client: receivable.client
+      client: receivable.client?.[0] || { name: '', email: '', phone: '' }
     }))
   }
 
@@ -357,7 +357,7 @@ export class SupabaseReceivablesService {
       attachmentUrl: receivable.attachment_url,
       createdAt: receivable.created_at,
       updatedAt: receivable.updated_at,
-      client: receivable.client
+      client: receivable.client?.[0] || { name: '', email: '', phone: '' }
     }))
   }
 
@@ -407,7 +407,7 @@ export class SupabaseReceivablesService {
       attachmentUrl: receivable.attachment_url,
       createdAt: receivable.created_at,
       updatedAt: receivable.updated_at,
-      client: receivable.client
+      client: receivable.client?.[0] || { name: '', email: '', phone: '' }
     }))
   }
 
@@ -460,7 +460,7 @@ export class SupabaseReceivablesService {
       attachmentUrl: receivable.attachment_url,
       createdAt: receivable.created_at,
       updatedAt: receivable.updated_at,
-      client: receivable.client
+      client: receivable.client?.[0] || { name: '', email: '', phone: '' }
     }))
   }
 

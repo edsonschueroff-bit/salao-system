@@ -7,11 +7,18 @@ import {
   AppointmentStatus,
   PaymentStatus
 } from './schemas'
-import { ClientService } from './client-service'
-import { ServiceService } from './service-service'
-import { ProfessionalService } from './professional-service'
-import { AppointmentService } from './appointment-service'
-import { PaymentService } from './payment-service'
+import { SupabaseClientService } from './supabase-client-service'
+import { SupabaseServiceService } from './supabase-service-service'
+import { SupabaseProfessionalService } from './supabase-professional-service'
+import { SupabaseAppointmentService } from './supabase-appointment-service'
+import { SupabasePaymentService } from './supabase-payment-service'
+
+// Aliases para compatibilidade
+const ClientService = SupabaseClientService
+const ServiceService = SupabaseServiceService
+const ProfessionalService = SupabaseProfessionalService
+const AppointmentService = SupabaseAppointmentService
+const PaymentService = SupabasePaymentService
 
 // Tipos para relatórios
 export interface KPIData {
@@ -169,10 +176,10 @@ export class ReportsService {
   static async getAppointmentReport(days: number = 30): Promise<AppointmentReport> {
     const { start, end } = getDateRange(days)
     
-    const appointments = await AppointmentService.getAllAppointments()
-    const professionals = await ProfessionalService.getAllProfessionals()
-    const services = await ServiceService.getAllServices()
-    const payments = await PaymentService.getAllPayments()
+    const appointments = await SupabaseAppointmentService.getAllAppointments()
+    const professionals = await SupabaseProfessionalService.getAllProfessionals()
+    const services = await SupabaseServiceService.getAllServices()
+    const payments = await SupabasePaymentService.getAllPayments()
     
     const periodAppointments = appointments.filter(apt => 
       isDateInRange(apt.date, start, end)
@@ -248,8 +255,8 @@ export class ReportsService {
   static async getFinancialReport(days: number = 30): Promise<FinancialReport> {
     const { start, end } = getDateRange(days)
     
-    const appointments = await AppointmentService.getAllAppointments()
-    const payments = await PaymentService.getAllPayments()
+    const appointments = await SupabaseAppointmentService.getAllAppointments()
+    const payments = await SupabasePaymentService.getAllPayments()
     
     const periodAppointments = appointments.filter(apt => 
       isDateInRange(apt.date, start, end)
@@ -332,14 +339,14 @@ export class ReportsService {
   static async getProfessionalReport(professionalId: string, days: number = 30): Promise<ProfessionalReport> {
     const { start, end } = getDateRange(days)
     
-    const professional = await ProfessionalService.getProfessionalById(professionalId)
+    const professional = await SupabaseProfessionalService.getProfessionalById(professionalId)
     if (!professional) {
       throw new Error('Profissional não encontrado')
     }
     
-    const appointments = await AppointmentService.getAllAppointments()
-    const services = await ServiceService.getAllServices()
-    const payments = await PaymentService.getAllPayments()
+    const appointments = await SupabaseAppointmentService.getAllAppointments()
+    const services = await SupabaseServiceService.getAllServices()
+    const payments = await SupabasePaymentService.getAllPayments()
     
     const professionalAppointments = appointments.filter(apt => 
       apt.professionalId === professionalId && isDateInRange(apt.date, start, end)
@@ -391,15 +398,15 @@ export class ReportsService {
 
   // Relatório por Cliente
   static async getClientReport(clientId: string): Promise<ClientReport> {
-    const client = await ClientService.getClientById(clientId)
+    const client = await SupabaseClientService.getClientById(clientId)
     if (!client) {
       throw new Error('Cliente não encontrado')
     }
     
-    const appointments = await AppointmentService.getAllAppointments()
-    const services = await ServiceService.getAllServices()
-    const professionals = await ProfessionalService.getAllProfessionals()
-    const payments = await PaymentService.getAllPayments()
+    const appointments = await SupabaseAppointmentService.getAllAppointments()
+    const services = await SupabaseServiceService.getAllServices()
+    const professionals = await SupabaseProfessionalService.getAllProfessionals()
+    const payments = await SupabasePaymentService.getAllPayments()
     
     const clientAppointments = appointments.filter(apt => apt.clientId === clientId)
     const totalSpent = clientAppointments.reduce((sum, apt) => {

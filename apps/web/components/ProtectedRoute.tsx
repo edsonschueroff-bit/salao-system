@@ -7,7 +7,7 @@ import { Shield, AlertTriangle } from 'lucide-react'
 
 interface ProtectedRouteProps {
   children: ReactNode
-  requiredPermission?: keyof ReturnType<typeof import('@/lib/schemas').ROLE_PERMISSIONS.admin>
+  requiredPermission?: keyof typeof import('@/lib/schemas').ROLE_PERMISSIONS.admin
   fallback?: ReactNode
 }
 

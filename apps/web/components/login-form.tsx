@@ -21,13 +21,10 @@ export function LoginForm() {
     setError('')
 
     try {
-      const success = await login(email, password)
-      
-      if (!success) {
-        setError('Email ou senha incorretos')
-      }
+      await login(email, password)
+      // Se chegou aqui, o login foi bem-sucedido
     } catch (err) {
-      setError('Erro ao fazer login. Tente novamente.')
+      setError('Email ou senha incorretos')
     } finally {
       setIsLoading(false)
     }

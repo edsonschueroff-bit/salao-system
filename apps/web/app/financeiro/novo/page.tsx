@@ -66,7 +66,7 @@ export default function NovoPagamentoPage() {
     try {
       setIsSubmitting(true)
 
-      const result = await PaymentService.createPayment(data)
+      const result = await PaymentService.create(data)
       
       addToast('success', 'Sucesso', 'Pagamento registrado com sucesso')
       router.push('/financeiro')

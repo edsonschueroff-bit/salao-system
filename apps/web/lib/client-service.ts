@@ -143,7 +143,7 @@ export class ClientService {
     
     return clients.filter(client =>
       client.name.toLowerCase().includes(searchTerm) ||
-      client.email.toLowerCase().includes(searchTerm) ||
+      (client.email?.toLowerCase().includes(searchTerm) || false) ||
       client.phone.includes(searchTerm)
     )
   }
@@ -154,6 +154,7 @@ export class ClientService {
     saveClientsToStorage(INITIAL_CLIENTS)
   }
 }
+
 
 
 

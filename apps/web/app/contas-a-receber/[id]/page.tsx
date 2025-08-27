@@ -509,13 +509,13 @@ export default function EditarContaAReceberPage() {
               </div>
 
               {/* Informações do Parcelamento */}
-              {watchInstallments > 1 && (
+              {(watchInstallments || 0) > 1 && (
                 <div className="bg-green-50 p-4 rounded-lg">
                   <h4 className="font-medium text-green-900 mb-2">Informações do Parcelamento</h4>
                   <div className="text-sm text-green-800">
                     <p>Total de parcelas: {watchInstallments}</p>
-                    <p>Parcela atual: {watchInstallments > 1 ? watchInstallments : 1}</p>
-                    <p>Valor por parcela: {formatCurrency((watch('amount') || 0) / watchInstallments)}</p>
+                    <p>Parcela atual: {(watchInstallments || 0) > 1 ? watchInstallments : 1}</p>
+                    <p>Valor por parcela: {formatCurrency((watch('amount') || 0) / (watchInstallments || 1))}</p>
                   </div>
                 </div>
               )}

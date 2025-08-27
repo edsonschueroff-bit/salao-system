@@ -25,24 +25,12 @@ export default function TestSupabasePage() {
         .limit(1)
 
       if (error) {
-        addToast({
-          type: 'error',
-          title: 'Erro de Conexão',
-          description: error.message
-        })
+        addToast('error', 'Erro de Conexão', error.message)
       } else {
-        addToast({
-          type: 'success',
-          title: 'Conexão OK',
-          description: 'Supabase conectado com sucesso!'
-        })
+        addToast('success', 'Conexão OK', 'Supabase conectado com sucesso!')
       }
     } catch (error) {
-      addToast({
-        type: 'error',
-        title: 'Erro',
-        description: 'Erro inesperado'
-      })
+      addToast('error', 'Erro', 'Erro inesperado')
     } finally {
       setIsLoading(false)
     }
@@ -53,17 +41,9 @@ export default function TestSupabasePage() {
     try {
       const clientsData = await SupabaseClientService.getAllClients()
       setClients(clientsData)
-      addToast({
-        type: 'success',
-        title: 'Clientes Carregados',
-        description: `${clientsData.length} clientes encontrados`
-      })
+      addToast('success', 'Clientes Carregados', `${clientsData.length} clientes encontrados`)
     } catch (error) {
-      addToast({
-        type: 'error',
-        title: 'Erro',
-        description: 'Erro ao carregar clientes'
-      })
+      addToast('error', 'Erro', 'Erro ao carregar clientes')
     } finally {
       setIsLoading(false)
     }
@@ -81,20 +61,12 @@ export default function TestSupabasePage() {
         notes: 'Cliente criado para teste'
       })
 
-      addToast({
-        type: 'success',
-        title: 'Cliente Criado',
-        description: `Cliente ${newClient.name} criado com sucesso!`
-      })
+      addToast('success', 'Cliente Criado', `Cliente ${newClient.name} criado com sucesso!`)
 
       // Reload clients
       await loadClients()
     } catch (error) {
-      addToast({
-        type: 'error',
-        title: 'Erro',
-        description: 'Erro ao criar cliente'
-      })
+      addToast('error', 'Erro', 'Erro ao criar cliente')
     } finally {
       setIsLoading(false)
     }
@@ -184,6 +156,7 @@ export default function TestSupabasePage() {
     </ProtectedRoute>
   )
 }
+
 
 
 

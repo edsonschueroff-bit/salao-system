@@ -87,7 +87,7 @@ export default function EditarProfissionalPage() {
       
       // Preencher formulário
       setValue('name', data.name)
-      setValue('email', data.email)
+      setValue('email', data.email || '')
       setValue('phone', data.phone || '')
       setValue('specialties', data.specialties || [])
       setValue('color', data.color || '#3B82F6')

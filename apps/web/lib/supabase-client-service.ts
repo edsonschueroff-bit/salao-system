@@ -73,7 +73,7 @@ export class SupabaseClientService {
       address: data.address,
       notes: data.notes,
       createdAt: data.created_at,
-      updatedAt: data.updated_at,
+      // updatedAt: data.updated_at, // Removido pois não existe no tipo Client
       lastVisit: ''
     }
   }

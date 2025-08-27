@@ -273,7 +273,7 @@ export class SupabasePayablesService {
       attachmentUrl: payable.attachment_url,
       createdAt: payable.created_at,
       updatedAt: payable.updated_at,
-      supplier: payable.supplier
+      supplier: payable.supplier?.[0] || { name: '', email: '', phone: '' }
     }))
   }
 
@@ -320,7 +320,7 @@ export class SupabasePayablesService {
       attachmentUrl: data.attachment_url,
       createdAt: data.created_at,
       updatedAt: data.updated_at,
-      supplier: data.supplier
+      supplier: data.supplier?.[0] || { name: '', email: '', phone: '' }
     }
   }
 
@@ -379,7 +379,7 @@ export class SupabasePayablesService {
       attachmentUrl: data.attachment_url,
       createdAt: data.created_at,
       updatedAt: data.updated_at,
-      supplier: data.supplier
+      supplier: data.supplier?.[0] || { name: '', email: '', phone: '' }
     }
   }
 
@@ -440,7 +440,7 @@ export class SupabasePayablesService {
       attachmentUrl: data.attachment_url,
       createdAt: data.created_at,
       updatedAt: data.updated_at,
-      supplier: data.supplier
+      supplier: data.supplier?.[0] || { name: '', email: '', phone: '' }
     }
   }
 
@@ -500,7 +500,7 @@ export class SupabasePayablesService {
       attachmentUrl: payable.attachment_url,
       createdAt: payable.created_at,
       updatedAt: payable.updated_at,
-      supplier: payable.supplier
+      supplier: payable.supplier?.[0] || { name: '', email: '', phone: '' }
     }))
   }
 
@@ -547,7 +547,7 @@ export class SupabasePayablesService {
       attachmentUrl: payable.attachment_url,
       createdAt: payable.created_at,
       updatedAt: payable.updated_at,
-      supplier: payable.supplier
+      supplier: payable.supplier?.[0] || { name: '', email: '', phone: '' }
     }))
   }
 
@@ -597,7 +597,7 @@ export class SupabasePayablesService {
       attachmentUrl: payable.attachment_url,
       createdAt: payable.created_at,
       updatedAt: payable.updated_at,
-      supplier: payable.supplier
+      supplier: payable.supplier?.[0] || { name: '', email: '', phone: '' }
     }))
   }
 
@@ -651,7 +651,7 @@ export class SupabasePayablesService {
       attachmentUrl: payable.attachment_url,
       createdAt: payable.created_at,
       updatedAt: payable.updated_at,
-      supplier: payable.supplier
+      supplier: payable.supplier?.[0] || { name: '', email: '', phone: '' }
     }))
   }
 
@@ -708,7 +708,7 @@ export class SupabasePayablesService {
       attachmentUrl: data.attachment_url,
       createdAt: data.created_at,
       updatedAt: data.updated_at,
-      supplier: data.supplier
+      supplier: data.supplier?.[0] || { name: '', email: '', phone: '' }
     }
   }
 }

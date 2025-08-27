@@ -282,7 +282,7 @@ export class SupabaseExecutiveDashboardService {
       
       appointments?.forEach(appointment => {
         if (appointment.service) {
-          const serviceName = appointment.service.name
+          const serviceName = (appointment.service as any).name
           const current = serviceStats.get(serviceName) || { count: 0, revenue: 0 }
           serviceStats.set(serviceName, {
             count: current.count + 1,
@@ -310,7 +310,7 @@ export class SupabaseExecutiveDashboardService {
       
       professionalAppointments?.forEach(appointment => {
         if (appointment.professional) {
-          const professionalName = appointment.professional.name
+          const professionalName = (appointment.professional as any).name
           const current = professionalStats.get(professionalName) || { appointments: 0, revenue: 0 }
           professionalStats.set(professionalName, {
             appointments: current.appointments + 1,
@@ -338,7 +338,7 @@ export class SupabaseExecutiveDashboardService {
       
       clientAppointments?.forEach(appointment => {
         if (appointment.client) {
-          const clientName = appointment.client.name
+          const clientName = (appointment.client as any).name
           const current = clientStats.get(clientName) || { appointments: 0, totalSpent: 0 }
           clientStats.set(clientName, {
             appointments: current.appointments + 1,

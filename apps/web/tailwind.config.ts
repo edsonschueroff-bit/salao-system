@@ -7,7 +7,6 @@ const config: Config = {
     './components/**/*.{ts,tsx}',
     './app/**/*.{ts,tsx}',
     './src/**/*.{ts,tsx}',
-    '../../packages/ui/**/*.{ts,tsx}',
   ],
   theme: {
     container: {
@@ -25,15 +24,15 @@ const config: Config = {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: {
-          DEFAULT: "#3B82F6", // blue-500
+          DEFAULT: "#3B82F6",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
-          DEFAULT: "#1E40AF", // blue-700
+          DEFAULT: "#1E40AF",
           foreground: "hsl(var(--secondary-foreground))",
         },
         destructive: {
-          DEFAULT: "#EF4444", // red-500
+          DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
         muted: {
@@ -51,14 +50,6 @@ const config: Config = {
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
-        },
-        success: {
-          DEFAULT: "#10B981", // emerald-500
-          foreground: "hsl(var(--success-foreground))",
-        },
-        warning: {
-          DEFAULT: "#F59E0B", // amber-500
-          foreground: "hsl(var(--warning-foreground))",
         },
       },
       borderRadius: {

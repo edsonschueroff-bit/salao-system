@@ -9,7 +9,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } fro
 import { ArrowLeft, Save, User, Calendar, DollarSign, FileText, Receipt } from 'lucide-react'
 import Link from 'next/link'
 import Layout from '@/components/layout'
-import { SupabaseReceivablesService, SupabaseUserService } from '@/lib/supabase-receivables-service'
+import { SupabaseReceivablesService } from '@/lib/supabase-receivables-service'
+import { SupabaseUserService } from '@/lib/supabase-user-service'
 import { useToast } from '@/components/ui/toast'
 
 const receivableSchema = z.object({
@@ -378,13 +379,13 @@ export default function NovaContaAReceberPage() {
               </div>
 
               {/* Informações do Parcelamento */}
-              {watchInstallments > 1 && (
+              {(watchInstallments || 0) > 1 && (
                 <div className="bg-green-50 p-4 rounded-lg">
                   <h4 className="font-medium text-green-900 mb-2">Informações do Parcelamento</h4>
                   <div className="text-sm text-green-800">
                     <p>Total de parcelas: {watchInstallments}</p>
-                    <p>Parcela atual: {watchInstallments > 1 ? watchInstallments : 1}</p>
-                    <p>Valor por parcela: {formatCurrency((watch('amount') || 0) / watchInstallments)}</p>
+                    <p>Parcela atual: {(watchInstallments || 0) > 1 ? watchInstallments : 1}</p>
+                    <p>Valor por parcela: {formatCurrency((watch('amount') || 0) / (watchInstallments || 1))}</p>
                   </div>
                 </div>
               )}

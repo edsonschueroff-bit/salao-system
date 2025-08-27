@@ -37,11 +37,7 @@ export default function FinanceiroPage() {
       const data = await PaymentService.getAll()
       setPayments(data)
     } catch (error) {
-      addToast({
-        title: 'Erro',
-        description: 'Erro ao carregar pagamentos',
-        type: 'error'
-      })
+      addToast('error', 'Erro', 'Erro ao carregar pagamentos')
     } finally {
       setIsLoading(false)
     }
@@ -52,11 +48,7 @@ export default function FinanceiroPage() {
       const revenue = await PaymentService.getDailyRevenue(dateFilter)
       setDailyRevenue(revenue)
     } catch (error) {
-      addToast({
-        title: 'Erro',
-        description: 'Erro ao carregar receita diária',
-        type: 'error'
-      })
+      addToast('error', 'Erro', 'Erro ao carregar receita diária')
     }
   }
 
@@ -92,17 +84,9 @@ export default function FinanceiroPage() {
       await PaymentService.updateStatus(id, newStatus)
       await loadData()
       await loadDailyRevenue()
-      addToast({
-        title: 'Sucesso',
-        description: 'Status do pagamento atualizado',
-        type: 'success'
-      })
+      addToast('success', 'Sucesso', 'Status do pagamento atualizado')
     } catch (error) {
-      addToast({
-        title: 'Erro',
-        description: 'Erro ao atualizar status',
-        type: 'error'
-      })
+      addToast('error', 'Erro', 'Erro ao atualizar status')
     }
   }
 
@@ -113,17 +97,9 @@ export default function FinanceiroPage() {
       await PaymentService.delete(id)
       await loadData()
       await loadDailyRevenue()
-      addToast({
-        title: 'Sucesso',
-        description: 'Pagamento excluído com sucesso',
-        type: 'success'
-      })
+      addToast('success', 'Sucesso', 'Pagamento excluído com sucesso')
     } catch (error) {
-      addToast({
-        title: 'Erro',
-        description: 'Erro ao excluir pagamento',
-        type: 'error'
-      })
+      addToast('error', 'Erro', 'Erro ao excluir pagamento')
     }
   }
 
@@ -365,6 +341,7 @@ export default function FinanceiroPage() {
     </Layout>
   )
 }
+
 
 
 

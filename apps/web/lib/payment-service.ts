@@ -267,7 +267,7 @@ export class PaymentService {
       const paidAppointmentIds = new Set(payments.map(payment => payment.appointmentId))
       
       // Retornar apenas agendamentos não pagos
-      return appointments.filter(appointment => !paidAppointmentIds.has(appointment.id))
+      return appointments.filter(appointment => appointment.id && !paidAppointmentIds.has(appointment.id))
     } catch (error) {
       console.error('Error fetching unpaid appointments:', error)
       throw new Error('Erro ao buscar agendamentos não pagos')

@@ -33,11 +33,7 @@ export default function UsuariosPage() {
       const data = await UserRoleService.getAll()
       setUsers(data)
     } catch (error) {
-      addToast({
-        title: 'Erro',
-        description: 'Erro ao carregar usuários',
-        type: 'error'
-      })
+      addToast('error', 'Erro', 'Erro ao carregar usuários')
     } finally {
       setIsLoading(false)
     }
@@ -75,18 +71,10 @@ export default function UsuariosPage() {
         setUsers(users.map(user => 
           user.id === id ? updatedUser : user
         ))
-        addToast({
-          title: 'Sucesso',
-          description: `Usuário ${updatedUser.isActive ? 'ativado' : 'desativado'} com sucesso`,
-          type: 'success'
-        })
+        addToast('success', 'Sucesso', `Usuário ${updatedUser.isActive ? 'ativado' : 'desativado'} com sucesso`)
       }
     } catch (error) {
-      addToast({
-        title: 'Erro',
-        description: 'Erro ao alterar status do usuário',
-        type: 'error'
-      })
+      addToast('error', 'Erro', 'Erro ao alterar status do usuário')
     }
   }
 
@@ -97,18 +85,10 @@ export default function UsuariosPage() {
       const success = await UserRoleService.delete(id)
       if (success) {
         setUsers(users.filter(user => user.id !== id))
-        addToast({
-          title: 'Sucesso',
-          description: 'Usuário excluído com sucesso',
-          type: 'success'
-        })
+              addToast('success', 'Sucesso', 'Usuário excluído com sucesso')
       }
     } catch (error) {
-      addToast({
-        title: 'Erro',
-        description: 'Erro ao excluir usuário',
-        type: 'error'
-      })
+      addToast('error', 'Erro', 'Erro ao excluir usuário')
     }
   }
 
@@ -336,6 +316,7 @@ export default function UsuariosPage() {
     </ProtectedRoute>
   )
 }
+
 
 
 

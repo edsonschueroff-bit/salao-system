@@ -202,7 +202,7 @@ export class ProfessionalService {
     
     return professionals.filter(professional =>
       professional.name.toLowerCase().includes(searchTerm) ||
-      professional.email.toLowerCase().includes(searchTerm) ||
+      (professional.email?.toLowerCase().includes(searchTerm) || false) ||
       professional.specialties.some(specialty => 
         specialty.toLowerCase().includes(searchTerm)
       )
@@ -241,7 +241,7 @@ export class ProfessionalService {
   static async getAvailable(date: string, time: string): Promise<Professional[]> {
     await delay(200)
     const professionals = getProfessionalsFromStorage()
-    const dayOfWeek = new Date(date).toLocaleDateString('en-US', { weekday: 'lowercase' })
+    const dayOfWeek = new Date(date).toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase()
     
     return professionals.filter(professional => {
       if (!professional.isActive) return false
@@ -263,6 +263,7 @@ export class ProfessionalService {
     saveProfessionalsToStorage(INITIAL_PROFESSIONALS)
   }
 }
+
 
 
 

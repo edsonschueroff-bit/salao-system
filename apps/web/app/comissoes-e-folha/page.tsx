@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from '@salon-system/ui'
 import { DollarSign, TrendingUp, TrendingDown, BarChart3, PieChart, Calendar, RefreshCw, Download, Filter, Users, Calculator, CreditCard, Clock, AlertTriangle, CheckCircle, XCircle, ArrowUpRight, ArrowDownRight, Minus, Star, Trophy, Gift, Save, Trash2, Eye, Plus, Database, Shield, Zap, Target, UserCheck, FileText, Receipt, TrendingUp as TrendingUpIcon, TrendingDown as TrendingDownIcon, Users as UsersIcon, Calculator as CalculatorIcon, Calendar as CalendarIcon, AlertCircle, Clock as ClockIcon, DollarSign as DollarSignIcon, BarChart3 as BarChart3Icon } from 'lucide-react'
 import Layout from '@/components/layout'
-import { SupabaseCommissionService, CommissionSummary, Commission, Payroll, CommissionRule, PerformanceMetric, CommissionReport, PayrollReport, CommissionFilters } from '@/lib/supabase-commission-service'
+import { SupabaseCommissionService, CommissionSummary, ProfessionalCommission as Commission, PayrollItem as Payroll, CommissionFilters, CommissionRule, PerformanceMetric, CommissionReport, PayrollReport } from '@/lib/supabase-commission-service'
 import { useToast } from '@/components/ui/toast'
 import { TableLoading } from '@/components/ui/loading'
 
@@ -22,7 +22,7 @@ export default function ComissoesEFolhaPage() {
     startDate: new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().split('T')[0],
     endDate: new Date().toISOString().split('T')[0],
     professionalId: '',
-    status: ''
+    status: 'all'
   })
   const [groupBy, setGroupBy] = useState<'day' | 'week' | 'month'>('month')
   const [activeTab, setActiveTab] = useState<'overview' | 'commissions' | 'payroll' | 'rules' | 'performance' | 'reports'>('overview')
@@ -44,8 +44,8 @@ export default function ComissoesEFolhaPage() {
         payrollReportsData
       ] = await Promise.all([
         SupabaseCommissionService.getCommissionSummary(filters),
-        SupabaseCommissionService.getCommissions(filters),
-        SupabaseCommissionService.getPayrolls(filters),
+        SupabaseCommissionService.getProfessionalCommissions(filters),
+        SupabaseCommissionService.getPayrollItems(filters),
         SupabaseCommissionService.getCommissionRules(filters),
         SupabaseCommissionService.getPerformanceMetrics(filters),
         SupabaseCommissionService.getCommissionReports(filters),
@@ -61,11 +61,7 @@ export default function ComissoesEFolhaPage() {
       setPayrollReports(payrollReportsData)
     } catch (error) {
       console.error('Erro ao carregar dados de comissões:', error)
-      addToast({
-        title: 'Erro',
-        description: 'Erro ao carregar dados de comissões',
-        type: 'error'
-      })
+      addToast('error', 'Erro', 'Erro ao carregar dados de comissões')
     } finally {
       setIsLoading(false)
     }
@@ -122,19 +118,11 @@ export default function ComissoesEFolhaPage() {
   }
 
   const handleExport = () => {
-    addToast({
-      title: 'Exportar',
-      description: 'Funcionalidade de exportação será implementada',
-      type: 'info'
-    })
+    addToast('info', 'Exportar', 'Funcionalidade de exportação será implementada')
   }
 
   const handleCreateCommission = () => {
-    addToast({
-      title: 'Criar Comissão',
-      description: 'Funcionalidade de criação será implementada',
-      type: 'info'
-    })
+    addToast('info', 'Criar Comissão', 'Funcionalidade de criação será implementada')
   }
 
   if (isLoading) {
@@ -243,7 +231,7 @@ export default function ComissoesEFolhaPage() {
                 <label className="text-sm font-medium">Status</label>
                 <select
                   value={filters.status}
-                  onChange={(e) => setFilters({ ...filters, status: e.target.value })}
+                  onChange={(e) => setFilters({ ...filters, status: e.target.value as 'all' | 'pending' | 'paid' | undefined })}
                   className="w-full mt-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="">Todos</option>
@@ -439,11 +427,11 @@ export default function ComissoesEFolhaPage() {
                           <td className="border border-gray-200 px-4 py-2">{commission.professionalName}</td>
                           <td className="border border-gray-200 px-4 py-2">{commission.serviceName}</td>
                           <td className="border border-gray-200 px-4 py-2">{commission.date}</td>
-                          <td className="border border-gray-200 px-4 py-2">{formatCurrency(commission.serviceValue)}</td>
-                          <td className="border border-gray-200 px-4 py-2">{formatCurrency(commission.commissionValue)}</td>
+                          <td className="border border-gray-200 px-4 py-2">{formatCurrency(commission.serviceValue || 0)}</td>
+                          <td className="border border-gray-200 px-4 py-2">{formatCurrency(commission.commissionValue || 0)}</td>
                           <td className="border border-gray-200 px-4 py-2">
-                            <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${getStatusBgColor(commission.status)} ${getStatusColor(commission.status)}`}>
-                              {getStatusIcon(commission.status)}
+                            <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${getStatusBgColor(commission.status || 'pending')} ${getStatusColor(commission.status || 'pending')}`}>
+                              {getStatusIcon(commission.status || 'pending')}
                               {commission.status === 'paid' ? 'Pago' : commission.status === 'pending' ? 'Pendente' : 'Atrasado'}
                             </span>
                           </td>
@@ -493,10 +481,10 @@ export default function ComissoesEFolhaPage() {
                           <td className="border border-gray-200 px-4 py-2">{payroll.professionalName}</td>
                           <td className="border border-gray-200 px-4 py-2">{payroll.period}</td>
                           <td className="border border-gray-200 px-4 py-2">{formatCurrency(payroll.baseSalary)}</td>
-                          <td className="border border-gray-200 px-4 py-2">{formatCurrency(payroll.commissions)}</td>
-                          <td className="border border-gray-200 px-4 py-2">{formatCurrency(payroll.bonuses)}</td>
-                          <td className="border border-gray-200 px-4 py-2">{formatCurrency(payroll.deductions)}</td>
-                          <td className="border border-gray-200 px-4 py-2 font-medium">{formatCurrency(payroll.total)}</td>
+                          <td className="border border-gray-200 px-4 py-2">{formatCurrency(payroll.commissions || 0)}</td>
+                          <td className="border border-gray-200 px-4 py-2">{formatCurrency(payroll.bonuses || 0)}</td>
+                          <td className="border border-gray-200 px-4 py-2">{formatCurrency(payroll.deductions || 0)}</td>
+                          <td className="border border-gray-200 px-4 py-2 font-medium">{formatCurrency(payroll.total || 0)}</td>
                           <td className="border border-gray-200 px-4 py-2">
                             <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${getStatusBgColor(payroll.status)} ${getStatusColor(payroll.status)}`}>
                               {getStatusIcon(payroll.status)}
@@ -587,11 +575,11 @@ export default function ComissoesEFolhaPage() {
                           <td className="border border-gray-200 px-4 py-2">{formatCurrency(metric.target)}</td>
                           <td className="border border-gray-200 px-4 py-2">
                             <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${
-                              metric.performance >= 100 ? 'bg-green-100 text-green-800' :
-                              metric.performance >= 80 ? 'bg-yellow-100 text-yellow-800' :
+                              Number(metric.performance) >= 100 ? 'bg-green-100 text-green-800' :
+                              Number(metric.performance) >= 80 ? 'bg-yellow-100 text-yellow-800' :
                               'bg-red-100 text-red-800'
                             }`}>
-                              {formatPercentage(metric.performance)}
+                              {formatPercentage(Number(metric.performance))}
                             </span>
                           </td>
                         </tr>

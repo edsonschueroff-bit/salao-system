@@ -178,7 +178,7 @@ export class ServiceService {
     
     return services.filter(service =>
       service.name.toLowerCase().includes(searchTerm) ||
-      service.description.toLowerCase().includes(searchTerm) ||
+      (service.description?.toLowerCase().includes(searchTerm) || false) ||
       service.category.toLowerCase().includes(searchTerm)
     )
   }
@@ -215,6 +215,7 @@ export class ServiceService {
     saveServicesToStorage(INITIAL_SERVICES)
   }
 }
+
 
 
 

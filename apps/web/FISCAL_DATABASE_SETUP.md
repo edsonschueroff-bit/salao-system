@@ -259,3 +259,4 @@ O módulo está pronto para uso após a criação dessas tabelas no Supabase!
 
 
 
+

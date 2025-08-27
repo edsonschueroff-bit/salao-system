@@ -49,19 +49,11 @@ export default function PagamentoDetalhesPage() {
         setPaymentDetails(details)
         reset(details.payment)
       } else {
-        addToast({
-          title: 'Erro',
-          description: 'Pagamento não encontrado',
-          type: 'error'
-        })
+        addToast('error', 'Erro', 'Pagamento não encontrado')
         router.push('/financeiro')
       }
     } catch (error) {
-      addToast({
-        title: 'Erro',
-        description: 'Erro ao carregar pagamento',
-        type: 'error'
-      })
+      addToast('error', 'Erro', 'Erro ao carregar pagamento')
       router.push('/financeiro')
     } finally {
       setIsLoading(false)
@@ -75,19 +67,11 @@ export default function PagamentoDetalhesPage() {
       if (updated) {
         setPayment(updated)
         setIsEditing(false)
-        addToast({
-          title: 'Sucesso',
-          description: 'Pagamento atualizado com sucesso',
-          type: 'success'
-        })
+        addToast('success', 'Sucesso', 'Pagamento atualizado com sucesso')
         await loadPayment()
       }
     } catch (error: any) {
-      addToast({
-        title: 'Erro',
-        description: error.message || 'Erro ao atualizar pagamento',
-        type: 'error'
-      })
+      addToast('error', 'Erro', error.message || 'Erro ao atualizar pagamento')
     } finally {
       setIsSubmitting(false)
     }
@@ -99,18 +83,10 @@ export default function PagamentoDetalhesPage() {
     try {
       setIsSubmitting(true)
       await PaymentService.delete(paymentId)
-      addToast({
-        title: 'Sucesso',
-        description: 'Pagamento excluído com sucesso',
-        type: 'success'
-      })
+      addToast('success', 'Sucesso', 'Pagamento excluído com sucesso')
       router.push('/financeiro')
     } catch (error) {
-      addToast({
-        title: 'Erro',
-        description: 'Erro ao excluir pagamento',
-        type: 'error'
-      })
+      addToast('error', 'Erro', 'Erro ao excluir pagamento')
     } finally {
       setIsSubmitting(false)
     }
@@ -443,6 +419,7 @@ export default function PagamentoDetalhesPage() {
     </Layout>
   )
 }
+
 
 
 

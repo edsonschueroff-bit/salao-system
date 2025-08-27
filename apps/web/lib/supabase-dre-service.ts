@@ -147,11 +147,11 @@ export class SupabaseDREService {
       const revenueByCategory = new Map<string, { amount: number; count: number }>()
 
       appointments?.forEach(appointment => {
-        if (appointment.payment && appointment.payment.status === 'paid') {
-          const category = appointment.service?.category || 'Outros'
+        if (appointment.payment && (appointment.payment as any).status === 'paid') {
+          const category = (appointment.service as any)?.category || 'Outros'
           const current = revenueByCategory.get(category) || { amount: 0, count: 0 }
           revenueByCategory.set(category, {
-            amount: current.amount + (appointment.payment.amount || 0),
+            amount: current.amount + ((appointment.payment as any).amount || 0),
             count: current.count + 1
           })
         }
@@ -248,9 +248,9 @@ export class SupabaseDREService {
       const serviceStats = new Map<string, { revenue: number; cost: number; count: number }>()
 
       appointments?.forEach(appointment => {
-        if (appointment.payment && appointment.payment.status === 'paid') {
-          const serviceName = appointment.service?.name || 'Serviço não identificado'
-          const revenue = appointment.payment.amount || 0
+        if (appointment.payment && (appointment.payment as any).status === 'paid') {
+          const serviceName = (appointment.service as any)?.name || 'Serviço não identificado'
+          const revenue = (appointment.payment as any).amount || 0
           const cost = this.estimateServiceCost(revenue) // Estimativa de custo
           
           const current = serviceStats.get(serviceName) || { revenue: 0, cost: 0, count: 0 }
